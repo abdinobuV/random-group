@@ -10,7 +10,7 @@ import {
   pickLeader,
   type Group,
 } from "./lib/groups";
-import { importNamesFromFile } from "./lib/importFile";
+import { importFromFileDetailed } from "./lib/importFile";
 
 type Message = { kind: "info" | "error" | "success"; text: string } | null;
 
@@ -92,11 +92,25 @@ export default function App() {
     if (!file) return;
     setImporting(true);
     try {
-      const names = await importNamesFromFile(file);
-      if (names.length === 0) {
-        setMessage({ kind: "error", text: `File "${file.name}" tidak berisi nama yang terbaca. Periksa kembali isinya.` });
+      const detected = await importFromFileDetailed(file);
+      if (!detected || detected.names.length === 0) {
+        setMessage({
+          kind: "error",
+          text: `Kolom nama tidak ditemukan di file "${file.name}". Pastikan ada kolom berisi nama siswa, atau tempel daftar namanya manual.`,
+        });
       } else {
-        appendNames(names, `file ${file.name}`);
+        const { added, duplicates } = mergeNames(students, detected.names);
+        appendNames(detected.names, `file ${file.name}`);
+        if (added > 0) {
+          setMessage({
+            kind: "success",
+            text:
+              `${added} nama terdeteksi dari ${detected.columnLabel}` +
+              `${detected.sheetName ? ` di sheet ${detected.sheetName}` : ""}.` +
+              `${detected.skippedRows > 0 ? ` ${detected.skippedRows} baris dilewati.` : ""}` +
+              `${duplicates > 0 ? ` ${duplicates} nama duplikat dilewati.` : ""}`,
+          });
+        }
       }
     } catch {
       setMessage({ kind: "error", text: `Gagal membaca file "${file.name}". Gunakan file .xlsx, .csv, atau .txt yang valid.` });
