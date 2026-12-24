@@ -112,8 +112,12 @@ export default function App() {
           });
         }
       }
-    } catch {
-      setMessage({ kind: "error", text: `Gagal membaca file "${file.name}". Gunakan file .xlsx, .csv, atau .txt yang valid.` });
+    } catch (err) {
+      const text =
+        err instanceof Error && err.message.includes("terlalu besar")
+          ? err.message
+          : `Gagal membaca file "${file.name}". Gunakan file .xlsx, .csv, atau .txt yang valid.`;
+      setMessage({ kind: "error", text });
     } finally {
       setImporting(false);
       if (fileRef.current) fileRef.current.value = "";

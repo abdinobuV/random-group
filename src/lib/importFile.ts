@@ -1,5 +1,9 @@
 import { normalizeName, parseLines } from "./groups";
 
+/** Batas aman impor: daftar siswa jauh di bawah batas ini. */
+export const MAX_IMPORT_BYTES = 10 * 1024 * 1024;
+const MAX_IMPORT_ROWS = 50000;
+
 export interface DetectedNames {
   names: string[];
   columnIndex: number;
@@ -183,6 +187,7 @@ function encodeCol(col: number): string {
  */
 export function detectNames(rows: unknown[][]): DetectedNames | null {
   if (rows.length === 0) return null;
+  if (rows.length > MAX_IMPORT_ROWS) rows = rows.slice(0, MAX_IMPORT_ROWS);
   const maxCols = Math.max(...rows.map((r) => r.length), 0);
   if (maxCols === 0) return null;
 
@@ -302,6 +307,9 @@ function parseCsvText(text: string): string[][] {
 
 /** Baca file dan deteksi kolom namanya. Null bila tidak ada nama yang meyakinkan. */
 export async function importFromFileDetailed(file: File): Promise<DetectedNames | null> {
+  if (file.size > MAX_IMPORT_BYTES) {
+    throw new Error("File terlalu besar. Batas ukuran impor adalah 10 MB.");
+  }
   const lower = file.name.toLocaleLowerCase("id");
 
   if (lower.endsWith(".txt")) {
