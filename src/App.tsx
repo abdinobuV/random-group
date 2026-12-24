@@ -15,7 +15,7 @@ import { importNamesFromFile } from "./lib/importFile";
 type Message = { kind: "info" | "error" | "success"; text: string } | null;
 
 export default function App() {
-  // Textarea adalah sumber kebenaran daftar siswa: tempel, ketik, edit — semua langsung berlaku.
+  // Textarea adalah sumber kebenaran daftar siswa. Tempel, ketik, dan edit langsung berlaku.
   const [listText, setListText] = useState("");
   const [manualName, setManualName] = useState("");
   const [showManual, setShowManual] = useState(false);
@@ -33,7 +33,7 @@ export default function App() {
       const stored = localStorage.getItem("snow-on");
       if (stored !== null) return stored === "true";
     } catch {
-      // localStorage tidak tersedia — lanjut ke preferensi sistem.
+      // localStorage tidak tersedia, lanjut ke preferensi sistem.
     }
     return !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   });
@@ -56,7 +56,7 @@ export default function App() {
     if (added === 0) {
       setMessage({
         kind: "error",
-        text: `Tidak ada nama baru dari ${sourceLabel} — semuanya kosong atau sudah ada di daftar.`,
+        text: `Tidak ada nama baru dari ${sourceLabel}. Semua nama kosong atau sudah ada di daftar.`,
       });
       return;
     }
@@ -357,7 +357,7 @@ export default function App() {
               {students.length >= 2
                 ? withLeader
                   ? "Ketua dipilih acak dari anggota tiap kelompok."
-                  : "Tanpa ketua — semua anggota setara."
+                  : "Tanpa ketua. Semua anggota setara."
                 : "Isi daftar nama di langkah 1 dulu."}
             </p>
           </section>
@@ -438,7 +438,7 @@ export default function App() {
           </section>
         )}
 
-        <p className="foot-note">Berjalan sepenuhnya di browser — daftar nama tidak dikirim ke mana pun.</p>
+        <p className="foot-note">Berjalan sepenuhnya di browser. Daftar nama tidak dikirim ke mana pun.</p>
       </main>
     </>
   );

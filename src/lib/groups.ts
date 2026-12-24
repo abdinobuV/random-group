@@ -97,7 +97,7 @@ export function formatResults(groups: Group[], studentCount: number, withLeader 
     if (withLeader) {
       const ordered = [g.leader, ...g.members.filter((m) => m !== g.leader)];
       ordered.forEach((member, i) => {
-        lines.push(`${i + 1}. ${member}${i === 0 ? " — Ketua" : ""}`);
+        lines.push(`${i + 1}. ${member}${i === 0 ? " (Ketua)" : ""}`);
       });
     } else {
       g.members.forEach((member, i) => {
