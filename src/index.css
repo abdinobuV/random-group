@@ -72,6 +72,18 @@ button, input, textarea { font: inherit; color: inherit; }
   font-family: "Fraunces", Georgia, serif; font-weight: 700;
   font-size: 1.12rem; letter-spacing: -0.01em;
 }
+.snow-toggle {
+  margin-left: auto; flex: none;
+  background: var(--primary-softer);
+  border: 1px solid var(--border-strong);
+  color: var(--primary-dark);
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-size: 0.8rem; font-weight: 700;
+  cursor: pointer;
+  transition: background-color .15s ease;
+}
+.snow-toggle:hover { background: var(--primary-soft); }
 
 /* ---------- Halaman satu kolom ---------- */
 .page { max-width: 700px; margin: 0 auto; padding: 34px 20px 60px; }
@@ -367,6 +379,7 @@ textarea:focus {
 /* ---------- Cetak ---------- */
 @media print {
   body { background: #fff; }
+  canvas { display: none !important; }
   .topbar, .card, .results-actions, .group-head .link-btn, .foot-note, .intro { display: none !important; }
   .page { padding: 0; max-width: none; }
   .results { margin-top: 0; }

@@ -1,4 +1,5 @@
 import { useMemo, useRef, useState } from "react";
+import Snowfall from "react-snowfall";
 import {
   formatResults,
   formatSummaryLines,
@@ -27,6 +28,15 @@ export default function App() {
   const [message, setMessage] = useState<Message>(null);
   const [importing, setImporting] = useState(false);
   const [dragging, setDragging] = useState(false);
+  const [snowOn, setSnowOn] = useState<boolean>(() => {
+    try {
+      const stored = localStorage.getItem("snow-on");
+      if (stored !== null) return stored === "true";
+    } catch {
+      // localStorage tidak tersedia — lanjut ke preferensi sistem.
+    }
+    return !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  });
   const fileRef = useRef<HTMLInputElement>(null);
   const resultsRef = useRef<HTMLElement>(null);
 
@@ -57,6 +67,18 @@ export default function App() {
       text: `${added} nama ditambahkan dari ${sourceLabel}.${duplicates > 0 ? ` ${duplicates} nama duplikat dilewati.` : ""}`,
     });
     setGroups(null);
+  }
+
+  function toggleSnow() {
+    setSnowOn((prev) => {
+      const next = !prev;
+      try {
+        localStorage.setItem("snow-on", String(next));
+      } catch {
+        // Abaikan bila penyimpanan tidak tersedia.
+      }
+      return next;
+    });
   }
 
   function addManual() {
@@ -131,12 +153,40 @@ export default function App() {
     URL.revokeObjectURL(url);
   }
 
+  const snowCount = window.innerWidth < 640 ? 70 : 130;
+
   return (
     <>
+      {snowOn && (
+        <Snowfall
+          color="#c9bbee"
+          snowflakeCount={snowCount}
+          speed={[0.6, 2.2]}
+          wind={[-0.4, 1.2]}
+          radius={[1, 3.6]}
+          style={{
+            position: "fixed",
+            top: 0,
+            left: 0,
+            width: "100vw",
+            height: "100vh",
+            pointerEvents: "none",
+            zIndex: 60,
+          }}
+        />
+      )}
       <header className="topbar">
         <div className="topbar-inner">
           <div className="brand-mark" aria-hidden="true">U</div>
           <span className="brand-name">Undian Kelompok</span>
+          <button
+            type="button"
+            className="snow-toggle"
+            aria-pressed={snowOn}
+            onClick={toggleSnow}
+          >
+            {snowOn ? "Matikan salju" : "Nyalakan salju"}
+          </button>
         </div>
       </header>
 
