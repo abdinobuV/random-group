@@ -14,7 +14,7 @@ berisi 3 orang.
 - Slider + input jumlah kelompok dengan pratinjau distribusi ukuran kelompok
 - Ketua kelompok terpilih acak, bisa diacak ulang per kelompok atau semua kelompok
 - Hasil bisa disalin, diunduh sebagai `.txt`, dan dicetak/di​simpan sebagai PDF
-- 100% diproses di browser — tidak ada data yang dikirim ke server
+- 100% diproses di browser, tidak ada data yang dikirim ke server
 
 ## Menjalankan secara lokal
 
