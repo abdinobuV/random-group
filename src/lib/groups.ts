@@ -86,17 +86,21 @@ export function formatSummaryLines(studentCount: number, groupCount: number): st
   return s.map((x) => `${x.count} kelompok × ${x.size} orang`).join(" · ");
 }
 
-export function formatResults(groups: Group[], studentCount: number): string {
+export function formatResults(groups: Group[], studentCount: number, withLeader = true): string {
   const lines: string[] = [
     "HASIL PEMBAGIAN KELOMPOK",
     `${studentCount} siswa • ${groups.length} kelompok`,
     "",
   ];
   for (const g of groups) {
-    const others = g.members.filter((m) => m !== g.leader);
     lines.push(`Kelompok ${g.id} (${g.members.length} orang)`);
-    lines.push(`Ketua: ${g.leader}`);
-    lines.push(others.length ? `Anggota: ${others.join(", ")}` : "Anggota: —");
+    if (withLeader) {
+      const others = g.members.filter((m) => m !== g.leader);
+      lines.push(`Ketua: ${g.leader}`);
+      lines.push(others.length ? `Anggota: ${others.join(", ")}` : "Anggota: —");
+    } else {
+      lines.push(`Anggota: ${g.members.join(", ")}`);
+    }
     lines.push("");
   }
   return lines.join("\n").trimEnd() + "\n";

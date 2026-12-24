@@ -28,6 +28,7 @@ export default function App() {
   const [listText, setListText] = useState("");
   const [manualName, setManualName] = useState("");
   const [showManual, setShowManual] = useState(false);
+  const [withLeader, setWithLeader] = useState(true);
   const [groupCount, setGroupCount] = useState(4);
   const [groups, setGroups] = useState<Group[] | null>(null);
   const [resultCount, setResultCount] = useState(0);
@@ -122,7 +123,7 @@ export default function App() {
   async function copyResults() {
     if (!groups) return;
     try {
-      await navigator.clipboard.writeText(formatResults(groups, resultCount));
+      await navigator.clipboard.writeText(formatResults(groups, resultCount, withLeader));
       setMessage({ kind: "success", text: "Hasil berhasil disalin. Tempelkan ke chat grup atau dokumen tugas." });
     } catch {
       setMessage({ kind: "error", text: "Gagal menyalin otomatis. Gunakan tombol Unduh TXT lalu salin isinya manual." });
@@ -131,7 +132,7 @@ export default function App() {
 
   function downloadResults() {
     if (!groups) return;
-    const blob = new Blob([formatResults(groups, resultCount)], { type: "text/plain;charset=utf-8" });
+    const blob = new Blob([formatResults(groups, resultCount, withLeader)], { type: "text/plain;charset=utf-8" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
@@ -152,7 +153,7 @@ export default function App() {
       <main className="page">
         <div className="intro">
           <h1>Bagi kelas jadi kelompok dalam 10 detik.</h1>
-          <p>Tempel nama, atur jumlah kelompok, lalu acak. Ketua langsung terpilih.</p>
+          <p>Tempel nama, atur jumlah kelompok, lalu acak.</p>
         </div>
 
         <div className="card">
@@ -287,6 +288,27 @@ export default function App() {
               <span className="step-no" aria-hidden="true">3</span>
               <h2 id="step3-title">Acak</h2>
             </div>
+            <div className="mode-row">
+              <span className="mode-label" id="leader-mode-label">Ketua kelompok</span>
+              <div className="segmented" role="group" aria-labelledby="leader-mode-label">
+                <button
+                  type="button"
+                  className={`segmented-btn${withLeader ? " active" : ""}`}
+                  aria-pressed={withLeader}
+                  onClick={() => setWithLeader(true)}
+                >
+                  Dengan ketua
+                </button>
+                <button
+                  type="button"
+                  className={`segmented-btn${!withLeader ? " active" : ""}`}
+                  aria-pressed={!withLeader}
+                  onClick={() => setWithLeader(false)}
+                >
+                  Tanpa ketua
+                </button>
+              </div>
+            </div>
             <button
               type="button"
               className="btn btn-primary btn-lg btn-block"
@@ -298,7 +320,9 @@ export default function App() {
             </button>
             <p className="hint center" id="draw-hint">
               {students.length >= 2
-                ? `Ketua dipilih acak dari anggota tiap kelompok.`
+                ? withLeader
+                  ? "Ketua dipilih acak dari anggota tiap kelompok."
+                  : "Tanpa ketua — semua anggota setara."
                 : "Isi daftar nama di langkah 1 dulu."}
             </p>
           </section>
@@ -326,12 +350,14 @@ export default function App() {
               <button type="button" className="btn btn-secondary" onClick={copyResults}>Salin hasil</button>
               <button type="button" className="btn btn-secondary" onClick={downloadResults}>Unduh TXT</button>
               <button type="button" className="btn btn-secondary" onClick={() => window.print()}>Cetak</button>
-              <button type="button" className="btn btn-ghost" onClick={rerollAllLeaders}>Acak ulang semua ketua</button>
+              {withLeader && (
+                <button type="button" className="btn btn-ghost" onClick={rerollAllLeaders}>Acak ulang semua ketua</button>
+              )}
             </div>
 
             <div className="groups-grid" key={drawKey}>
               {groups.map((g, idx) => {
-                const others = g.members.filter((m) => m !== g.leader);
+                const others = withLeader ? g.members.filter((m) => m !== g.leader) : g.members;
                 return (
                   <article className="group-card" key={g.id} style={{ animationDelay: `${idx * 70}ms` }}>
                     <div className="group-head">
@@ -339,7 +365,7 @@ export default function App() {
                         Kelompok {g.id}
                         <span className="group-size">{g.members.length} orang</span>
                       </h3>
-                      {g.members.length > 1 && (
+                      {withLeader && g.members.length > 1 && (
                         <button
                           type="button"
                           className="link-btn"
@@ -351,10 +377,12 @@ export default function App() {
                       )}
                     </div>
 
-                    <div className="leader-row">
-                      <span className="leader-label">Ketua</span>
-                      <span className="leader-name">{g.leader}</span>
-                    </div>
+                    {withLeader && (
+                      <div className="leader-row">
+                        <span className="leader-label">Ketua</span>
+                        <span className="leader-name">{g.leader}</span>
+                      </div>
+                    )}
 
                     {others.length > 0 && (
                       <>
