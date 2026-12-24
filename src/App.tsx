@@ -243,7 +243,7 @@ export default function App() {
                 id="student-list"
                 value={listText}
                 onChange={(e) => { setListText(e.target.value); setGroups(null); }}
-                placeholder={"Contoh:\nAbdi\nElliot Alderson\nWalter White"}
+                placeholder={"Contoh:\nMonte Cristo\nElliot Alderson\nWalter White"}
                 spellCheck={false}
                 autoFocus
               />
