@@ -182,10 +182,15 @@ export default function App() {
           <button
             type="button"
             className="snow-toggle"
-            aria-pressed={snowOn}
+            role="switch"
+            aria-checked={snowOn}
+            aria-label="Efek salju"
             onClick={toggleSnow}
           >
-            {snowOn ? "Matikan salju" : "Nyalakan salju"}
+            <span className="snow-label">Salju</span>
+            <span className="switch-track" aria-hidden="true">
+              <span className="switch-knob" />
+            </span>
           </button>
         </div>
       </header>
