@@ -157,6 +157,7 @@ export default function App() {
         </div>
 
         <div className="card">
+          <div className="steps">
           {/* Langkah 1 */}
           <section aria-labelledby="step1-title">
             <div className="step-head">
@@ -326,6 +327,8 @@ export default function App() {
                 : "Isi daftar nama di langkah 1 dulu."}
             </p>
           </section>
+
+          </div>
 
           {message && (
             <p className={`message message-${message.kind}`} role={message.kind === "error" ? "alert" : "status"} aria-live="polite">
