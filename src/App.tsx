@@ -11,16 +11,6 @@ import {
 } from "./lib/groups";
 import { importNamesFromFile } from "./lib/importFile";
 
-const SAMPLE_NAMES = [
-  "Ahmad Rizki Pratama", "Siti Nurhaliza", "Budi Santoso", "Dewi Lestari",
-  "Eko Wahyudi", "Fitri Rahmawati", "Galih Permana", "Hana Safitri",
-  "Irfan Hakim", "Joko Susilo", "Kirana Ayu", "Lukman Nulhakim",
-  "Maya Putri", "Naufal Rizky", "Intan Permata", "Oscar Wijaya",
-  "Putri Maharani", "Raka Aditya", "Sari Wulandari", "Taufik Hidayat",
-  "Umi Kulsum", "Vina Melati", "Wahyu Nugroho", "Yusuf Ramadhan",
-  "Zahra Ananda", "Bagus Setiawan", "Citra Dewi",
-];
-
 type Message = { kind: "info" | "error" | "success"; text: string } | null;
 
 export default function App() {
@@ -197,17 +187,6 @@ export default function App() {
               </button>
               <button type="button" className="link-btn" onClick={() => fileRef.current?.click()} disabled={importing}>
                 {importing ? "Membaca file…" : "Impor Excel / CSV"}
-              </button>
-              <button
-                type="button"
-                className="link-btn"
-                onClick={() => {
-                  setListText((prev) => (prev.trim() ? `${prev.trimEnd()}\n${SAMPLE_NAMES.join("\n")}` : SAMPLE_NAMES.join("\n")));
-                  setGroups(null);
-                  setMessage({ kind: "info", text: "Contoh 27 nama dimuat. Ganti dengan daftar kelas Anda kapan saja." });
-                }}
-              >
-                Pakai 27 contoh
               </button>
               {listText.trim() && (
                 <button
